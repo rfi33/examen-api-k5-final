@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: STD24145
+  description: "This os a specification of STD24145"
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8000'
+
+paths:
+  /ping:
+    get:
+      responses:
+        '200':
+          description: retourner pong
+          content:
+            text:
+              example: "pong"
+  /cars:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cars'
+      responses:
+        '201':
+          description: creation d un nouveau model de voiture
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: #/components/schemas/cars'
+
+    get:
+      responses:
+        '200':
+          description: liste des objets sauvegarder
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: #/components/schemas/cars'
+    get/{id}:
+      parameter:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: str
+      responses:
+        '200':
+          description: Avoir la voiture du id demander
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: #/components/schemas/cars'
+
+
+
+
+components:
+  schemas:
+    cars:
+      type: object
+      properties:
+        id:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+        characteristic:
+          type: object
+          properties:
+            max_speed:
+              type: number
+            max_ful_capacity:
+              type: number
+
