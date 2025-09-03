@@ -58,6 +58,11 @@ paths:
                 type: array
                 items:
                   $ref: #/components/schemas/cars'
+          '404':
+            descritpion: not found
+            content:
+              text:
+                example: error
 
 
 

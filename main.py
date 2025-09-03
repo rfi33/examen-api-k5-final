@@ -51,3 +51,9 @@ def id_du_voiture(idVoiture: str,models: List[InformationVoiture]):
                 content={"event": voiture},
                 status_code=200
             )
+        return JSONResponse(
+            content={
+                "error": "not found id"
+            },
+            status_code=404
+        )
